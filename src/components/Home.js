@@ -138,7 +138,8 @@ function Home() {
         </div>
       </header>
       <div className="w-full bg-gray-100">
-        <img src={post.img_post} alt="post image" className="w-full max-h-96 object-cover"></img>
+        <img src={post.img_post} className="w-6 h-6 rounded-full border-2 border-white" alt="">
+            </img>
       </div>
       <div class="px-4 py-3 border-t border-gray-100 flex items-center justify-between">
         <div class="flex items-center gap-3">
