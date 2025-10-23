@@ -1,13 +1,29 @@
 body {
+width: 100%;
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-color: rgb(245, 245, 246);
 }
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+.overlay {
+  position: fixed;
+  top: 5rem;        /* Navbar ke niche adjust karo */
+  left: 0;
+  width: 100%;
+  height: calc(100vh - 5rem);
+  background: rgba(255, 255, 255, 0.95); /* Transparent overlay */
+  overflow-y: auto;  /* Scroll agar content zyada ho */
+  z-index: 50;
+  display: flex;
+  justify-content: center; /* Card center align */
+  padding: 1rem;
+}
+

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LinkedIn-style Post Card (Demo)</title>
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Small custom styles for better linkedin-like look */
+    .post-card { max-width: 720px; }
+    .avatar { width: 56px; height: 56px; border-radius: 9999px; object-fit: cover; }
+    .action-btn { @apply flex items-center gap-2 text-sm text-gray-600 hover:text-blue-600 cursor-pointer; }
+    .action-btn svg { width: 18px; height: 18px; }
+    /* subtle shadow similar to LinkedIn */
+    .card-shadow { box-shadow: 0 1px 2px rgba(16,24,40,0.04), 0 4px 12px rgba(15,23,42,0.06); }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-start justify-center py-10">
+
+  <main class="post-card w-full px-4">
+    <!-- Post container -->
+    <article id="post-1" class="bg-white rounded-lg overflow-hidden card-shadow border border-gray-100">
+      <!-- Header -->
+      <header class="p-4 flex gap-4">
+        <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?q=80&w=256&auto=format&fit=crop&crop=faces" alt="avatar" class="avatar">
+
+        <div class="flex-1">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-sm font-semibold text-gray-900">Rohit Verma</div>
+              <div class="text-xs text-gray-500">Frontend Developer • Delhi, India</div>
+            </div>
+            <div class="text-xs text-gray-400">• 2h</div>
+          </div>
+
+          <div class="mt-3 text-gray-800 text-sm leading-relaxed">
+            आज मैंने एक छोटा सा React component बनाया जो state और props को आराम से समझाता है — sharing for beginners! नीचे code snippet और result दिया है. #javascript #react #frontend
+          </div>
+
+          <!-- optional tags -->
+          <div class="mt-3 flex flex-wrap gap-2">
+            <span class="text-xs bg-gray-100 px-2 py-1 rounded-full text-gray-600">#javascript</span>
+            <span class="text-xs bg-gray-100 px-2 py-1 rounded-full text-gray-600">#react</span>
+            <span class="text-xs bg-gray-100 px-2 py-1 rounded-full text-gray-600">#frontend</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Post image (optional) -->
+      <div class="w-full bg-gray-100">
+        <img id="post-image" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop" alt="post image" class="w-full max-h-96 object-cover">
+      </div>
+
+      <!-- Stats (likes/comments) -->
+      <div class="px-4 py-3 border-t border-gray-100 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="flex -space-x-1">
+            <!-- little like avatars -->
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=48&auto=format&fit=crop&crop=faces" class="w-6 h-6 rounded-full border-2 border-white" alt="">
+            <img src="https://images.unsplash.com/photo-1545996124-1b3b1aa3b6d8?q=80&w=48&auto=format&fit=crop&crop=faces" class="w-6 h-6 rounded-full border-2 border-white" alt="">
+          </div>
+          <div id="like-count" class="text-sm text-gray-600">24 likes</div>
+        </div>
+
+        <div id="comment-count" class="text-sm text-gray-600">5 comments</div>
+      </div>
+
+      <!-- Actions -->
+      <div class="px-2 py-2 border-t border-gray-100 flex gap-1 md:gap-3 justify-between">
+        <button id="like-btn" class="action-btn flex-1 justify-center px-2 py-2 rounded-md hover:bg-gray-50" aria-pressed="false">
+          <!-- like icon (outline -> filled toggle) -->
+          <svg id="like-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="text-gray-600">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 15l7-7 7 7" />
+          </svg>
+          <span>Like</span>
+        </button>
+
+        <button id="comment-btn" class="action-btn flex-1 justify-center px-2 py-2 rounded-md hover:bg-gray-50">
+          <svg xmlns="http://www.w3.org/2000/svg" class="text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.34 9.34 0 01-4-.85L3 20l1.18-2.82A7.67 7.67 0 012 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+          </svg>
+          <span>Comment</span>
+        </button>
+
+        <button class="action-btn flex-1 justify-center px-2 py-2 rounded-md hover:bg-gray-50">
+          <svg xmlns="http://www.w3.org/2000/svg" class="text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 6l-4-3-4 3" />
+          </svg>
+          <span>Share</span>
+        </button>
+      </div>
+
+      <!-- Comments area -->
+      <div class="px-4 pb-4 border-t border-gray-100">
+        <!-- Add comment input -->
+        <div class="mt-3 flex gap-3 items-start">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=64&auto=format&fit=crop&crop=faces" class="w-10 h-10 rounded-full object-cover" alt="">
+          <div class="flex-1">
+            <textarea id="comment-input" rows="1"
+              class="w-full resize-none rounded-lg border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-400"
+              placeholder="Add a comment..."></textarea>
+            <div class="mt-2 flex items-center justify-between">
+              <div class="flex gap-2 items-center text-sm text-gray-500">
+                <button id="post-comment" class="px-3 py-1 rounded-md bg-blue-600 text-white text-sm hover:bg-blue-700">Post</button>
+                <button id="attach-btn" class="px-2 py-1 rounded-md hover:bg-gray-100 text-gray-600">Attach</button>
+              </div>
+              <div class="text-xs text-gray-400">Press Enter to post (Shift+Enter for new line)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comments list -->
+        <ul id="comments-list" class="mt-4 space-y-3">
+          <!-- existing dummy comments -->
+          <li class="flex gap-3">
+            <img src="https://images.unsplash.com/photo-1545996124-1b3b1aa3b6d8?q=80&w=64&auto=format&fit=crop&crop=faces" class="w-9 h-9 rounded-full object-cover" alt="">
+            <div class="bg-gray-50 rounded-lg p-3 flex-1">
+              <div class="text-sm font-semibold text-gray-800">Aisha Khan <span class="text-xs text-gray-500 font-normal">• 1h</span></div>
+              <div class="text-sm text-gray-700 mt-1">Bahut achha! Kaafi helpful explanation. 😊</div>
+            </div>
+          </li>
+
+          <li class="flex gap-3">
+            <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=64&auto=format&fit=crop&crop=faces" class="w-9 h-9 rounded-full object-cover" alt="">
+            <div class="bg-gray-50 rounded-lg p-3 flex-1">
+              <div class="text-sm font-semibold text-gray-800">Sameer Joshi <span class="text-xs text-gray-500 font-normal">• 2h</span></div>
+              <div class="text-sm text-gray-700 mt-1">Code snippet share karenge kya?</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </article>
+  </main>
+
+  <!-- JS: simple front-end interactions -->
+  <script>
+    // initial dummy state
+    let liked = false;
+    let likeCount = 24;
+    let commentCount = 2; // existing comments shown in markup
+
+    const likeBtn = document.getElementById('like-btn');
+    const likeIcon = document.getElementById('like-icon');
+    const likeCountEl = document.getElementById('like-count');
+    const commentBtn = document.getElementById('comment-btn');
+    const commentInput = document.getElementById('comment-input');
+    const postCommentBtn = document.getElementById('post-comment');
+    const commentsList = document.getElementById('comments-list');
+    const commentCountEl = document.getElementById('comment-count');
+
+    function renderLike() {
+      likeCountEl.textContent = likeCount + (likeCount === 1 ? ' like' : ' likes');
+      // toggle icon: show filled heart-like (using a simple transform to indicate active)
+      if (liked) {
+        likeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 21s-6.716-4.5-9.2-7.1C-0.01 10.79 2.3 6 6 6c1.646 0 3.08.744 4 1.873C11.92 6.744 13.354 6 15 6c3.7 0 6.01 4.79 3.2 7.9C18.716 16.5 12 21 12 21z" fill="#2b6cb0" stroke="#2b6cb0"></path>';
+        likeBtn.classList.add('text-blue-600');
+        likeBtn.setAttribute('aria-pressed', 'true');
+      } else {
+        likeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 15l7-7 7 7" />';
+        likeBtn.classList.remove('text-blue-600');
+        likeBtn.setAttribute('aria-pressed', 'false');
+      }
+    }
+
+    likeBtn.addEventListener('click', () => {
+      liked = !liked;
+      likeCount += liked ? 1 : -1;
+      renderLike();
+    });
+
+    // clicking Comment button focuses input
+    commentBtn.addEventListener('click', () => {
+      commentInput.focus();
+    });
+
+    // Post comment with button
+    postCommentBtn.addEventListener('click', handlePostComment);
+
+    // Enter to post (shift+enter -> newline)
+    commentInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        handlePostComment();
+      }
+    });
+
+    function handlePostComment() {
+      const text = commentInput.value.trim();
+      if (!text) return;
+      const li = document.createElement('li');
+      li.className = 'flex gap-3';
+      li.innerHTML = `
+        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=64&auto=format&fit=crop&crop=faces" class="w-9 h-9 rounded-full object-cover" alt="">
+        <div class="bg-gray-50 rounded-lg p-3 flex-1">
+          <div class="text-sm font-semibold text-gray-800">You <span class="text-xs text-gray-500 font-normal">• now</span></div>
+          <div class="text-sm text-gray-700 mt-1">${escapeHtml(text)}</div>
+        </div>
+      `;
+      commentsList.prepend(li);
+      commentInput.value = '';
+      commentCount += 1;
+      updateCommentCount();
+      // small focus/feedback
+      commentInput.blur();
+      setTimeout(() => commentInput.focus(), 100);
+    }
+
+    function updateCommentCount() {
+      commentCountEl.textContent = commentCount + (commentCount === 1 ? ' comment' : ' comments');
+    }
+
+    // simple HTML escape
+    function escapeHtml(str) {
+      return str.replaceAll('&', '&amp;')
+                .replaceAll('<', '&lt;')
+                .replaceAll('>', '&gt;')
+                .replaceAll('"', '&quot;')
+                .replaceAll("'", '&#39;');
+    }
+
+    // initial render
+    renderLike();
+    updateCommentCount();
+  </script>
+</body>
+</html>

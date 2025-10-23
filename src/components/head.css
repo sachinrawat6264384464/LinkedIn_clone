@@ -1,0 +1,8 @@
+.back{
+background-image: url("../images/hh.jpg");
+background-position: center;
+background-repeat: no-repeat;
+background-size: cover;
+height: 13vh;
+border-radius: 10px;
+}

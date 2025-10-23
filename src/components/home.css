@@ -1,0 +1,111 @@
+.home{
+padding-top: 17px;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 3em;
+flex-wrap: wrap;
+overflow-y: scroll;
+}
+
+.box{
+width: 15vw;
+height: 80vh;
+margin-bottom: 4rem;
+
+
+
+}
+.box2{
+margin-top: 9vh;
+width: 35vw;
+height: 100vh;
+
+ overflow-y: scroll;
+ overflow-x: hidden;
+
+}
+.boxw{
+margin-bottom: 2rem;
+background-color: white;
+}
+.box6{
+background-color: white
+}
+.box3{
+width: 18vw;
+height: 85vh;
+
+}
+.post{
+width: 50%;
+height: 90rem;
+background-color: rgb(13, 14, 13);
+
+}
+.post2{
+width: 50%;
+height: 90rem;
+background-color: rgb(90, 211, 90);
+
+}
+.post1{
+width: 50%;
+height: 90rem;
+background-color: rgb(209, 9, 15);
+
+}
+.back{
+background-image: url("../images/hh.jpg");
+background-position: center;
+background-repeat: no-repeat;
+background-size: cover;
+height: 13vh;
+border-radius: 10px;
+}
+.post-card { max-width: 720px; }
+    .avatar { width: 56px; height: 56px; border-radius: 9999px; object-fit: cover; }
+    .action-btn { @apply flex items-center gap-2 text-sm text-gray-600 hover:text-blue-600 cursor-pointer; }
+    .action-btn svg { width: 18px; height: 18px; }
+    /* subtle shadow similar to LinkedIn */
+    .card-shadow { box-shadow: 0 1px 2px rgba(16,24,40,0.04), 0 4px 12px rgba(15,23,42,0.06); }
+@media (max-width:1050px) {
+   .box3{
+   display: none;
+   } 
+   .box{
+   width:28vw;
+   }
+}
+@media (max-width: 780px) {
+    .box3{
+    display: none;
+    
+    }
+    .box2{
+    width: 50vw;
+    
+    }
+    .box{
+   width: 30vw;
+    
+    }
+   
+}
+@media (max-width: 450px) {
+     .box3{
+    display: none;
+    
+    }
+    .box2{
+    width: 100vw;
+    
+    }
+    .box{
+   width: 100vw;
+    
+    }
+    .home{
+    flex-direction: column;
+    }
+}
